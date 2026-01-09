@@ -7,7 +7,6 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-# Install static server
 RUN npm install -g serve
 
 EXPOSE 3000
