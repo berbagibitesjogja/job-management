@@ -30,19 +30,20 @@ jobs:
           push: true
           tags: disyfa/bbj-war-staff:latest
 
-  # deploy:
-  #   runs-on: ubuntu-latest
-  #   needs: build
-  #   environment: BERBAGIBITESJOGJA
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    environment: BERBAGIBITESJOGJA
 
-  #   steps:
-  #     - name: Deploy on VPS
-  #       uses: appleboy/ssh-action@v0.1.10
-  #       with:
-  #         host: ${{ secrets.HOST }}
-  #         username: ${{ secrets.USERNAME }}
-  #         password: ${{ secrets.PASSWORD }}
-  #         script: |
-  #           cd /var/www/bbj-frontend
-  #           docker pull disyfa/bbj-frontend:latest
-  #           docker compose up -d
+    steps:
+      - name: Deploy on VPS
+        uses: appleboy/ssh-action@v0.1.10
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          password: ${{ secrets.PASSWORD }}
+          script: |
+            cd /var/www/war-staff
+            docker compose pull
+            docker compose down
+            docker compose up -d
